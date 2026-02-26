@@ -1,0 +1,40 @@
+{
+  "agent_name": "Interview Scheduler Agent",
+  "agent_id": "699fe6cdc9a21920fe894834",
+  "description": "Takes selected candidates and hiring manager email, finds the first available mutual calendar slot, and books the interview event with all attendees",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "string",
+        "candidate_email": "string",
+        "interview_date": "string",
+        "interview_time": "string",
+        "duration_minutes": "number",
+        "hiring_manager_email": "string",
+        "calendar_link": "string",
+        "status": "string"
+      }
+    ],
+    "message": "string",
+    "total_scheduled": "number"
+  },
+  "example_response": {
+    "scheduled_interviews": [
+      {
+        "candidate_name": "sample string",
+        "candidate_email": "sample string",
+        "interview_date": "sample string",
+        "interview_time": "sample string",
+        "duration_minutes": 0,
+        "hiring_manager_email": "sample string",
+        "calendar_link": "sample string",
+        "status": "sample string"
+      }
+    ],
+    "message": "sample string",
+    "total_scheduled": 0
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "agents": [
+    {
+      "agent_id": "699fe6b97bf6b852202382f8",
+      "name": "Resume Screening Agent",
+      "description": "Analyzes uploaded resumes against the job description, evaluates skills match, generates a compatibility score and rationale for each candidate, and returns a ranked list",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "managed_agents": [],
+      "response_schema_file": "response_schemas/resume_screening_agent.json"
+    },
+    {
+      "agent_id": "699fe6cdc9a21920fe894834",
+      "name": "Interview Scheduler Agent",
+      "description": "Takes selected candidates and hiring manager email, finds the first available mutual calendar slot, and books the interview event with all attendees",
+      "agent_type": "json",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "action_names": [
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_LIST_CALENDARS"
+          ],
+          "type": "COMPOSIO",
+          "persist_auth": true,
+          "tool_source": "composio"
+        }
+      ],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "managed_agents": [],
+      "response_schema_file": "response_schemas/interview_scheduler_agent.json"
+    }
+  ],
+  "workflow_pattern": "multiple_independent",
+  "total_agents": 2
+}

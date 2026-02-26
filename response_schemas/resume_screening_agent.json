@@ -1,0 +1,40 @@
+{
+  "agent_name": "Resume Screening Agent",
+  "agent_id": "699fe6b97bf6b852202382f8",
+  "description": "Analyzes uploaded resumes against the job description, evaluates skills match, generates a compatibility score and rationale for each candidate, and returns a ranked list",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "candidates": [
+      {
+        "name": "string",
+        "email": "string",
+        "score": "number",
+        "matched_skills": ["string"],
+        "skill_gaps": ["string"],
+        "experience_years": "number",
+        "education": "string",
+        "rationale": "string"
+      }
+    ],
+    "summary": "string",
+    "total_candidates": "number"
+  },
+  "example_response": {
+    "candidates": [
+      {
+        "name": "sample string",
+        "email": "sample string",
+        "score": 0,
+        "matched_skills": ["sample string"],
+        "skill_gaps": ["sample string"],
+        "experience_years": 0,
+        "education": "sample string",
+        "rationale": "sample string"
+      }
+    ],
+    "summary": "sample string",
+    "total_candidates": 0
+  }
+}
